@@ -1,1184 +1,275 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suneet Abraham · Analytics Leadership, Business Strategy &amp; Applied AI</title>
-<meta name="description" content="I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.">
+<meta name="description" content="I’ve worked in analytics for over six years across retail, SaaS, and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for large retailers.">
 <link rel="canonical" href="https://suneetabraham-blip.github.io/suneetabraham.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suneet Abraham · Analytics Leadership, Business Strategy &amp; Applied AI">
-<meta property="og:description" content="I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.">
+<meta property="og:description" content="I’ve worked in analytics for over six years across retail, SaaS, and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for large retailers.">
 <meta property="og:url" content="https://suneetabraham-blip.github.io/suneetabraham.github.io/">
 <meta property="og:image" content="https://suneetabraham-blip.github.io/suneetabraham.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="module" src="https://gradio.s3-us-west-2.amazonaws.com/6.20.0/gradio.js"></script>
 <style>
-  :root {
-    --bg: #07090f;
-    --surface: #0d1119;
-    --surface-2: #121824;
-    --line: #1c2333;
-    --line-strong: #2a3447;
-    --text: #e6ebf5;
-    --muted: #8a95ab;
-    --muted-2: #5d6780;
-    --accent: #64ffda;
-    --accent-dim: rgba(100, 255, 218, 0.15);
-    --warm: #fbbf24;
-    --glow: rgba(100, 255, 218, 0.4);
-    --radius: 12px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* Animated gradient orbs in background */
-  .bg-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.35;
-    pointer-events: none;
-    z-index: 0;
-    will-change: transform;
-  }
-  .bg-orb.one {
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, #64ffda 0%, transparent 70%);
-    top: -200px; left: -200px;
-    animation: float1 20s ease-in-out infinite;
-  }
-  .bg-orb.two {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, #6366f1 0%, transparent 70%);
-    top: 40%; right: -200px;
-    animation: float2 25s ease-in-out infinite;
-    opacity: 0.25;
-  }
-  .bg-orb.three {
-    width: 450px; height: 450px;
-    background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
-    bottom: -100px; left: 30%;
-    animation: float3 30s ease-in-out infinite;
-    opacity: 0.15;
-  }
-  @keyframes float1 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(200px, 100px); }
-  }
-  @keyframes float2 {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-150px, -80px); }
-  }
-  @keyframes float3 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(100px, -150px) scale(1.1); }
-  }
-
-  /* Grain texture overlay */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 1;
-    mix-blend-mode: overlay;
-  }
-
-  /* Grid overlay */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(100, 255, 218, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(100, 255, 218, 0.025) 1px, transparent 1px);
-    background-size: 64px 64px;
-    pointer-events: none;
-    z-index: 1;
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
-  }
-
-  /* Scroll progress bar */
-  .scroll-progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--warm));
-    z-index: 100;
-    width: 0%;
-    transition: width 0.1s ease-out;
-  }
-
-  /* Side nav */
-  nav.side {
-    position: fixed;
-    left: 40px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  nav.side a {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--muted-2);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    padding: 6px 0;
-    border-left: 2px solid var(--line);
-    transition: all 0.3s;
-    padding-left: 6px;
-  }
-  nav.side a:hover,
-  nav.side a.active {
-    color: var(--accent);
-    border-left-color: var(--accent);
-  }
-
-  /* Main wrapper */
-  main {
-    position: relative;
-    z-index: 2;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 96px 40px 120px;
-  }
-
-  /* Top mini-nav */
-  header.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    padding: 20px 40px;
-    z-index: 40;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: rgba(7, 9, 15, 0.7);
-    border-bottom: 1px solid var(--line);
-  }
-  header.top .logo {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-  header.top .logo span { color: var(--muted); }
-  header.top .nav-links {
-    display: flex;
-    gap: 24px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-  }
-  header.top .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  header.top .nav-links a:hover { color: var(--accent); }
-  header.top .nav-links a .num {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  header.top .resume-btn {
-    padding: 8px 16px;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  header.top .resume-btn:hover {
-    background: var(--accent-dim);
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 88vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 40px;
-  }
-  .hero .hello {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.2s forwards;
-  }
-  .hero h1 {
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    margin-bottom: 12px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.35s forwards;
-  }
-  .hero h2 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: var(--muted);
-    margin-bottom: 28px;
-    max-width: 720px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.5s forwards;
-  }
-  .hero h2 .highlight {
-    background: linear-gradient(135deg, var(--accent), var(--warm));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-  .hero .intro {
-    max-width: 600px;
-    font-size: 17px;
-    color: var(--muted);
-    margin-bottom: 40px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.65s forwards;
-  }
-  .hero .cta {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 80px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.8s forwards;
-    flex-wrap: wrap;
-  }
-  .btn {
-    padding: 14px 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    text-decoration: none;
-    border-radius: 6px;
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid transparent;
-  }
-  .btn.primary {
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 600;
-  }
-  .btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px var(--glow);
-  }
-  .btn.ghost {
-    border-color: var(--line-strong);
-    color: var(--text);
-  }
-  .btn.ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Stats strip */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    padding: 40px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: fadeUp 0.6s 1s forwards;
-  }
-  .stat {
-    padding: 0 24px;
-    border-right: 1px solid var(--line);
-  }
-  .stat:last-child { border-right: none; }
-  .stat .num {
-    font-size: 40px;
-    font-weight: 700;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--text);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 8px;
-    background: linear-gradient(180deg, var(--accent) 0%, #2a9d8f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .stat .label {
-    font-size: 12px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .stat .ctx {
-    margin-top: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    opacity: 0.85;
-  }
-
-  /* Sections */
-  section.content {
-    margin-top: 140px;
-  }
-  section.content .section-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 48px;
-  }
-  section.content .section-num {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent);
-    font-size: 18px;
-  }
-  section.content h3 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-  section.content .section-header::after {
-    content: "";
-    display: block;
-    height: 1px;
-    background: linear-gradient(90deg, var(--line) 0%, transparent 100%);
-    width: 100%;
-  }
-
-  /* About */
-  .about-text p {
-    color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 16px;
-    max-width: 680px;
-  }
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-  .about-text p .accent-text {
-    color: var(--accent);
-  }
-
-  /* Experience */
-  .experience .role {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--line);
-    transition: all 0.3s;
-    position: relative;
-    padding-left: 0;
-  }
-  .experience .role:last-child { border-bottom: none; }
-  .experience .role:hover {
-    padding-left: 16px;
-  }
-  .experience .role:hover::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 28px; bottom: 28px;
-    width: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-  .experience .role-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-  .experience .role-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .experience .role-title .company {
-    color: var(--accent);
-  }
-  .experience .role-dates {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .experience .role-loc {
-    font-size: 13px;
-    color: var(--muted-2);
-    margin-bottom: 12px;
-  }
-  .experience .role-bullets {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .experience .role-bullets li {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 8px;
-    padding-left: 22px;
-    position: relative;
-  }
-  .experience .role-bullets li::before {
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  /* Projects */
-  .projects {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .project {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 32px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s;
-  }
-  .project::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--warm));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .project:hover {
-    transform: translateY(-4px);
-    border-color: var(--line-strong);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  }
-  .project:hover::before { opacity: 1; }
-  .project .project-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 12px;
-  }
-  .project h4 {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-  }
-  .project p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-  }
-  .project .impact {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .project .impact .dot {
-    width: 8px; height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--glow);
-  }
-  .project .impact .label {
-    color: var(--muted-2);
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-  }
-  .project .impact .value {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  /* Skills */
-  .skills-group {
-    margin-bottom: 32px;
-  }
-  .skills-group:last-child { margin-bottom: 0; }
-  .skills-group h5 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: 14px;
-  }
-  .tag-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tag {
-    padding: 6px 14px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--muted);
-    transition: all 0.2s;
-    cursor: default;
-  }
-  .tag:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  /* Contact */
-  .contact-card {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 48px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact-card::before {
-    content: "";
-    position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle at center, var(--accent-dim) 0%, transparent 40%);
-    pointer-events: none;
-  }
-  .contact-card > * { position: relative; }
-  .contact-card .kicker {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 16px;
-  }
-  .contact-card h4 {
-    font-size: clamp(28px, 5vw, 44px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-  .contact-card p {
-    color: var(--muted);
-    max-width: 500px;
-    margin: 0 auto 32px;
-    font-size: 16px;
-  }
-  .contact-card .email-btn {
-    padding: 16px 32px;
-    background: var(--accent);
-    color: var(--bg);
-    border-radius: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-    display: inline-block;
-  }
-  .contact-card .email-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px var(--glow);
-  }
-  .contact-card .socials {
-    margin-top: 24px;
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    flex-wrap: wrap;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-  }
-  .contact-card .socials a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .contact-card .socials a:hover { color: var(--accent); }
-
-  footer {
-    text-align: center;
-    padding: 48px 0 24px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--muted-2);
-  }
-
-  /* ---------- Floating digital-twin chat widget ---------- */
-  .twin-launcher {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 96;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 20px 14px 16px;
-    border: none;
-    border-radius: 999px;
-    background: var(--accent) !important;
-    color: var(--bg) !important;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    opacity: 1;
-    visibility: visible;
-    box-shadow: 0 8px 30px var(--glow);
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, opacity 0.2s, visibility 0.2s;
-  }
-  .twin-launcher:hover {
-    background: #7dffe4 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 36px var(--glow);
-  }
-  .twin-launcher svg { width: 20px; height: 20px; display: block; stroke: var(--bg); }
-  .twin-launcher .twin-launcher-label { color: var(--bg); }
-  .twin-launcher .twin-launcher-label { white-space: nowrap; }
-  .twin-launcher.hide { opacity: 0; visibility: hidden; transform: scale(0.9); }
-
-  .twin-widget {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 95;
-    width: 440px;
-    max-width: calc(100vw - 32px);
-    height: 760px;
-    max-height: calc(100vh - 40px);
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--line-strong);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(16px) scale(0.98);
-    transform-origin: bottom right;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
-  }
-  .twin-widget.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-  .twin-widget::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--warm));
-    z-index: 2;
-  }
-  .twin-widget-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 16px 14px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(7, 9, 15, 0.4);
-  }
-  .twin-widget-head .avatar {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--bg);
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-    font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .twin-widget-head .meta { display: flex; flex-direction: column; line-height: 1.3; }
-  .twin-widget-head .meta .name { color: var(--text); font-size: 14px; font-weight: 600; }
-  .twin-widget-head .meta .status {
-    color: var(--muted); font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .twin-widget-head .meta .status .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 8px var(--glow);
-  }
-  .twin-widget-head .close {
-    margin-left: auto;
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    background: transparent;
-    border: 1px solid var(--line-strong);
-    color: var(--text) !important;
-    cursor: pointer;
-    padding: 0;
-    border-radius: 8px;
-    font-size: 20px;
-    line-height: 1;
-    font-family: 'Inter', -apple-system, sans-serif;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s, background 0.2s, border-color 0.2s;
-  }
-  .twin-widget-head .close:hover {
-    color: var(--bg) !important;
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .twin-widget-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-  .twin-widget-body gradio-app {
-    display: block;
-    flex: 1 1 auto;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    background: transparent;
-  }
-  /* gradio.js mounts the Space in an iframe — force it to fill the panel */
-  .twin-widget-body gradio-app iframe,
-  .twin-widget-body iframe {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    border: 0 !important;
-    background: transparent !important;
-  }
-  .twin-widget-body .twin-loading {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    background: var(--surface);
-    z-index: 1;
-    transition: opacity 0.2s ease;
-  }
-  .twin-widget-body .twin-loading.done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  @media (max-width: 500px) {
-    .twin-launcher .twin-launcher-label { display: none; }
-    .twin-launcher { padding: 14px; right: 16px; bottom: 16px; }
-    .twin-widget { right: 12px; left: 12px; bottom: 12px; width: auto; height: 78vh; }
-  }
-
-  /* Reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s, transform 0.6s;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    nav.side { display: none; }
-    main { padding: 72px 24px 80px; }
-    header.top { padding: 16px 24px; }
-    header.top .nav-links { display: none; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat:nth-child(2) { border-right: none; }
-    .stat:nth-child(3), .stat:nth-child(4) {
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-      margin-top: 20px;
-    }
-    .stat:nth-child(3) { border-right: 1px solid var(--line); }
-    .contact-card { padding: 32px 24px; }
-    section.content { margin-top: 96px; }
-    section.content h3 { font-size: 24px; }
-  }
-  @media (max-width: 500px) {
-    .stats { grid-template-columns: 1fr; }
-    .stat { border-right: none !important; border-bottom: 1px solid var(--line); padding: 16px 0 !important; margin: 0 !important; }
-    .stat:last-child { border-bottom: none; }
-  }
-
-  .hero { padding-top: 20px; }
-  .hero h2 { font-size:clamp(1.7rem,4vw,2.65rem); line-height:1.14; text-wrap:balance; max-width:850px }
-  .stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); padding:1px; border:0; border-radius:16px; overflow:hidden }
-  .stats .stat:nth-child(n) { padding:22px !important; margin:0 !important; border:0 !important; background:#0e131f }
-  .stats .stat:last-child .num { font-size:clamp(17px,2vw,25px); line-height:40px }
-  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px }
-  .filters button, #demo { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:24px; font:inherit; font-size:14px; padding:10px 15px; cursor:pointer }
-  .filters [aria-pressed=true],.filters button:hover,#demo:hover { background:var(--accent); color:var(--bg) }
-  .project summary { color:var(--accent); font-size:14px; cursor:pointer; padding:8px 0 }
-  .project details[open] summary { margin-bottom:8px }
-  .project[hidden] { display:none }
-  .project .impact { flex-wrap:wrap }
-  .project .impact .value {flex:1; min-width:150px}
-  .project #demo { margin-top:16px }
-  .experience .role-head, .contact-card .socials {flex-wrap:wrap}
-  #education .role {padding:20px 0}
-  #education .skills-group {margin-top:24px}
-  section[id] {scroll-margin-top:95px}
-  .twin-widget {max-height:calc(100dvh - 36px)}
-  @media(max-width:1100px){header.top .nav-links {display:none}}
-  @media(max-width:760px){
-    .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stats .stat:nth-child(n) {padding:14px !important}
-    .stat .num {font-size:29px}
-    .stats .stat:last-child .num {font-size:16px;line-height:1.25}
-    .hero h1 {font-size:clamp(2rem,9vw,3rem)}
-    .hero .cta {flex-wrap:wrap;gap:10px}
-    .project {padding:20px}
-    section.content h3 {font-size:24px;white-space:normal}
-    section.content .section-header::after {display:none}
-    header.top {padding:14px 16px}
-    header.top .logo {font-size:15px}
-    .twin-widget {height:80dvh}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .hero *, .reveal {animation:none!important;opacity:1!important;transform:none!important}
-    html {scroll-behavior:auto}
-  }
-</style>
-</head>
-<body>
-
-<div class="bg-orb one"></div>
-<div class="bg-orb two"></div>
-<div class="bg-orb three"></div>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<header class="top">
-  <div class="logo">Suneet Abraham</div>
-  <nav class="nav-links">
-    <a href="#about"><span class="num">01.</span> About</a>
-    <a href="#work"><span class="num">02.</span> Work</a>
-    <a href="#projects"><span class="num">03.</span> Projects</a>
-    <a href="#skills"><span class="num">04.</span> Skills</a>
-    <a href="#education"><span class="num">05.</span> Education</a>
-  </nav>
-  <a href="#contact" class="resume-btn">Get in touch</a>
+*{box-sizing:border-box}
+:root{--paper:#f9f8f3;--ink:#102e33;--muted:#506264;--line:#ced5ce;--orange:#e75a2d;--teal:#07635d}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{background:none;border:0;padding:0}
+header,.hero,.stats,section,footer{width:min(86%,1210px);margin:auto}
+header,nav,.logo,.actions,.filters,footer,.title,.top{display:flex;align-items:center}
+header,footer,.title,.top{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line);font-size:14px;font-weight:550}
+.logo{gap:12px;font-size:18px;letter-spacing:-.65px;font-weight:680}
+.mark{display:flex;align-items:flex-end;gap:3px;transform:skew(-18deg);margin-left:4px}
+.mark i{width:6px;height:15px;background:var(--orange)}.mark i:nth-child(2){height:24px}.mark i:last-child{height:32px}
+nav{gap:36px}nav a:hover,footer a:hover,.ask:hover{color:var(--orange)}
+.pill{border:1px solid #94a39c;border-radius:40px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:49px;font-size:15px;font-weight:550;transition:.18s}
+.pill:hover,.filters button:hover{border-color:var(--ink);transform:translateY(-2px)}
+header .pill{height:40px;padding:0 18px;font-size:14px}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:var(--teal)}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(52px,5.7vw,94px) 0}
+small,time,.tag,.filters button{font:12px/1.5 'SFMono-Regular',Menlo,monospace;letter-spacing:.07em}
+small,.tag{text-transform:uppercase;color:var(--teal);font-weight:550}
+.tag{display:flex;align-items:center;gap:12px;letter-spacing:.13em}
+.tag:before{content:'';height:2px;width:30px;background:var(--orange)}
+h1,h2,h3,.stats b{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1;letter-spacing:-.055em;margin:0}
+h1{font-size:clamp(80px,8.65vw,126px);line-height:.91;margin:26px 0 25px}
+h1 em{font-weight:400}h1 span{color:var(--orange)}
+p,li{color:var(--muted);margin:0;line-height:1.62}
+.hero p{font-size:clamp(17px,1.38vw,20px);letter-spacing:-.018em;max-width:455px;text-wrap:pretty}
+.actions{gap:12px;margin-top:30px;flex-wrap:wrap}.actions svg{width:19px;color:var(--teal)}
+figure{margin:0;width:108%;margin-left:-3%;align-self:center}
+canvas{display:block;width:100%}
+#terrain{aspect-ratio:700/540}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0;border-block:1px solid var(--line)}
+.stats div{padding:0 12%;border-left:1px solid var(--line)}
+.stats div:first-child{padding-left:0;border:0}
+.stats b{display:block;font-size:clamp(36px,3.75vw,56px);margin-bottom:9px}
+.stats span{font-size:14px;color:var(--muted);display:block;max-width:205px;line-height:1.45}
+section{padding-top:96px}
+h2{font-size:clamp(42px,4.6vw,68px);margin:16px 0 30px}
+.filters{gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{font:14px -apple-system,Arial,sans-serif;letter-spacing:0;padding:9px 15px;border:1px solid transparent;border-radius:30px}
+.filters [aria-pressed=true]{background:var(--ink);color:white}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:23% 1fr 44px;align-items:center;gap:4%;padding:28px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;margin:8px 0;line-height:1.1}
+summary:hover h3{color:var(--teal)}
+.art{border-radius:8px;overflow:hidden}.art canvas{aspect-ratio:2/1}
+.plus{border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:42px;height:42px;font-size:24px;font-weight:300}
+.plus:after{content:'+'}details[open] .plus:after{content:'−'}summary:hover .plus{background:var(--ink);color:white}
+.story{margin:0 7% 30px 27%;max-width:690px}
+.story p,.story li,#about p{margin-bottom:14px}.story ul{padding-left:18px}
+.ask{color:var(--teal);font-weight:600}
+#more{margin:28px auto 0;display:flex}
+[hidden]{display:none!important}
+time{color:var(--muted);letter-spacing:0}
+.split{display:grid;grid-template-columns:35% 1fr;gap:6%;padding-bottom:64px}
+.split article{font-size:19px}.split article p:first-child{color:var(--ink)}
+#about summary{grid-template-columns:1fr 44px;padding:21px 0;font-size:21px}
+#about .story{margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#contact{background:var(--ink);color:var(--paper);width:100%;padding:76px max(7%,(100% - 1210px)/2)}
+#contact .tag{color:#b1ddd3}#contact p{color:#d4e3de;max-width:660px}#contact a{border-color:#71928b}
+footer{padding:28px 0;font-size:14px}
+dialog{position:fixed;margin:auto 20px 20px auto;padding:0;border:1px solid #31434c;width:min(442px,calc(100vw - 32px));height:min(740px,90dvh);border-radius:20px;overflow:hidden;background:#0d1119;color:white}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#0d292d50}
+.top{height:64px;padding:0 20px;border-bottom:1px solid #2c3641}.top button{font-size:28px;width:36px}
+dialog iframe{display:block;border:0;width:100%;height:calc(100% - 64px)}
+#menu{display:none}
+@media(max-width:1000px){
+header,.hero,.stats,section,footer{width:90%}
+nav{gap:18px}.hero{grid-template-columns:50% 50%}h1{font-size:8.8vw}
+.pill{font-size:14px;padding:0 16px}.stats div{padding:0 9%}.title{align-items:start;flex-direction:column}
+}
+@media(max-width:760px){
+header{height:70px;gap:14px;position:relative}.logo{font-size:16px;margin-right:auto;gap:9px}.mark{scale:.8}
+header .pill{height:34px;padding:0 12px;font-size:13px;gap:6px}
+#menu{display:block;font-size:22px}
+nav{display:none;position:absolute;top:100%;width:100%;background:var(--paper);z-index:2;padding:18px 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:6px;font-size:13px}
+nav.open{display:flex}
+.hero{display:block;padding:43px 0 20px}
+h1{font-size:clamp(64px,19vw,102px);margin:22px 0}
+.hero p{font-size:17px}.actions{gap:8px;margin-top:22px}.hero .pill{padding:0 15px;gap:8px;height:45px}
+figure{width:100%;margin:15px auto 0;max-width:480px}
+.stats{grid-template-columns:1fr 1fr;row-gap:25px;padding:25px 0}.stats div:nth-child(3){border:none;padding-left:0}.stats span{font-size:13px}
+section{padding-top:60px}.filters button{padding:8px 10px;font-size:13px}
+summary{grid-template-columns:1fr 34px;gap:12px;padding:21px 0}.art,time{grid-column:1/-1}.plus{width:34px;height:34px}.story{margin:0 0 24px}
+.split{display:block;padding-bottom:32px}.split article{font-size:17px}#about .story{grid-template-columns:1fr}
+small,.tag{font-size:11px}dialog{margin:auto}#contact{padding:50px 5%}footer{font-size:12px}
+}
+@media(max-width:365px){.hero .pill{padding:0 10px;font-size:13px}.logo{font-size:14px}header{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top">
+<header>
+<a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i></span>Suneet Abraham</a>
+<nav id="nav"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="pill" href="Suneet-Abraham.pdf" download>Résumé <span>↓</span></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button>
 </header>
-
-<nav class="side">
-  <a href="#about" data-sec="about">About</a>
-  <a href="#work" data-sec="work">Work</a>
-  <a href="#projects" data-sec="projects">Projects</a>
-  <a href="#skills" data-sec="skills">Skills</a>
-  <a href="#education" data-sec="education">Education</a>
-  <a href="#contact" data-sec="contact">Contact</a>
-</nav>
-
-<main>
-
-<section class="hero">
-<p class="hello">Bentonville, AR · Open to relocation</p>
-<h1>Suneet Abraham.</h1>
-<h2>I build <span class="highlight">analytics products</span> and <span class="highlight">AI solutions</span> that help businesses make better decisions.</h2>
-<p class="intro">I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.</p>
-<div class="cta"><a href="#projects" class="btn primary">See featured work →</a>
-<a href="Suneet-Abraham.pdf" download class="btn ghost">Download résumé ↓</a></div>
-<div class="stats"><div class="stat"><div class="num">37%</div><div class="label">Year-over-year revenue growth after repricing</div><div class="ctx">TubeBuddy</div></div>
-<div class="stat"><div class="num">27%</div><div class="label">Month-over-month subscription growth after repricing</div><div class="ctx">TubeBuddy</div></div>
-<div class="stat"><div class="num">$60M+</div><div class="label">Annual ad spend covered by performance reporting</div><div class="ctx">Retail media</div></div>
-<div class="stat"><div class="num">7M+</div><div class="label">Members in the loyalty program I evaluated</div><div class="ctx">Customer retention</div></div>
-<div class="stat"><div class="num">1M+</div><div class="label">Product codes analyzed across seven markets</div><div class="ctx">Pricing</div></div>
-<div class="stat"><div class="num">Days → minutes</div><div class="label">Time to answer routine pricing questions</div><div class="ctx">Applied AI</div></div>
-</div></section><section id="about" class="content reveal "><div class="section-header"><span class="section-num">01.</span><h3>About</h3></div>
-<div class="about-text"><p>When a merchant asks why a price gap widened, I start with the decision they need to make. Should they change a price, review the product mix or take a closer look at a supplier agreement? That question shaped both the model I built and the way merchants use it.</p><p>I’ve led a five-person analytics team, worked as the sole data hire reporting to a CMO and partnered with engineering, sales and product teams to launch analytics tools. I enjoy taking a problem from the first conversation with a business team through to a tool they can use on their own.</p></div></section><section id="work" class="content reveal experience"><div class="section-header"><span class="section-num">02.</span><h3>Experience</h3></div>
-<article class="role"><div class="role-head">
-<div class="role-title">Associate Manager, Analytics <span class="company">@ Tredence</span></div>
-<div class="role-dates">Jan 2025 – Present</div></div>
-<div class="role-loc">Enterprise consulting · Remote</div><ul class="role-bullets"><li>Led the pricing analytics roadmap from merchant interviews through launch with engineering, sales and product teams. Built a Shapley model to explain price gaps across seven markets and 1M+ product codes.</li><li>Built a Gemini and BigQuery assistant grounded in the SQL and definitions behind 12 dashboards. Routine merchant questions went from days to minutes.</li><li>Estimated incremental returns for a loyalty program with 7M+ members using synthetic control and propensity score matching. The findings informed retention strategy and marketing investment.</li><li>Rebuilt ingestion and validation for retail media reporting covering $60M+ in annual ad spend.</li></ul></article>
-<article class="role"><div class="role-head">
-<div class="role-title">Senior Data Analyst <span class="company">@ LifeSeasons</span></div>
-<div class="role-dates">Aug 2024 – Jan 2025</div></div>
-<div class="role-loc">Consumer goods · Bentonville, AR</div><ul class="role-bullets"><li>As the sole data hire reporting to the CMO, combined 12 manual KPI reports into one Tableau pipeline, cutting a two-day Excel process to two hours.</li><li>Built a direct-mail pipeline covering about 1,500 campaigns so marketing could compare performance across channels.</li></ul></article>
-<article class="role"><div class="role-head">
-<div class="role-title">Senior Marketing Analyst <span class="company">@ BENlabs (TubeBuddy)</span></div>
-<div class="role-dates">Jun 2023 – Jul 2024</div></div>
-<div class="role-loc">Subscription software · Chicago, IL</div><ul class="role-bullets"><li>Redesigned subscription pricing across four purchasing-power groups. After rollout, revenue grew 37% year over year and subscriptions grew 27% month over month.</li><li>Built multi-touch attribution for a $5M annual advertising budget. Modeled acquisition cost and lifetime value to guide spending toward channels returning at least $2 per $1 spent.</li><li>Used Python and the OpenAI API to analyze 7,000+ product reviews and identify eight priorities for the product roadmap.</li></ul></article>
-<article class="role"><div class="role-head">
-<div class="role-title">Advanced Analytics Consultant (Capstone) <span class="company">@ Purdue University</span></div>
-<div class="role-dates">Jan 2023 – Apr 2023</div></div>
-<div class="role-loc">Graduate capstone with a grocery retailer</div><ul class="role-bullets"><li>Built a natural language processing pipeline using the ChatGPT API to score product descriptions for grammar, sentiment, relevance and readability. Improved an Azure Computer Vision OCR workflow that reached 83% accuracy.</li></ul></article>
-<article class="role"><div class="role-head">
-<div class="role-title">Data Analyst to Senior Data Analyst <span class="company">@ Mu Sigma</span></div>
-<div class="role-dates">Jul 2019 – May 2022</div></div>
-<div class="role-loc">Retail and consumer goods · Bangalore, India</div><ul class="role-bullets"><li>Led a five-person team supporting 20+ global markets and 15+ Tableau dashboards for 60+ stakeholders. Automated data loads with Azure Data Factory, reducing processing time per market from eight hours to two.</li><li>Designed and evaluated e-commerce A/B tests on ad placement and page layout. Mentored 50+ new hires on business intelligence standards.</li></ul></article>
-</section><section id="projects" class="content reveal "><div class="section-header"><span class="section-num">03.</span><h3>Featured projects</h3></div>
-<div class="filters" role="group" aria-label="Filter projects"><button data-group="all" aria-pressed="true">All projects</button><button data-group="0" aria-pressed="false">Applied AI &amp; Automation</button><button data-group="1" aria-pressed="false">Business Strategy &amp; Revenue</button><button data-group="2" aria-pressed="false">Measurement &amp; Analytics</button></div><div class="projects"><article class="project" data-group="0">
-<div class="project-tag">Tredence · Gemini · BigQuery · SQL</div>
-<h4>A pricing assistant for merchants</h4><p>Merchants had to search 12 dashboards or wait for an analyst to answer routine pricing questions.</p>
-<details><summary>How I built it</summary><p>I worked with merchants to define the questions they asked most often. I connected a conversational interface to BigQuery using the same SQL and metric definitions as the dashboards, so merchants could ask questions in their own words.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Routine questions answered in minutes instead of days</span></div></article>
-<article class="project" data-group="0">
-<div class="project-tag">Personal project · Python · Claude · Gradio · Hugging Face</div>
-<h4>My AI twin</h4><p>I wanted visitors to explore my experience by asking follow-up questions directly on this site.</p>
-<details><summary>How I built it</summary><p>I connected Claude to my public career profile, embedded the chat on my portfolio and added tool calls for follow-up requests and unanswered questions. The same profile supplies the facts for the site and my résumé.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Try it with a question about any project</span></div><button id="demo">Ask my AI twin →</button></article>
-<article class="project" data-group="0">
-<div class="project-tag">Purdue capstone · NLP · OpenAI API · Azure Computer Vision</div>
-<h4>Product descriptions at catalog scale</h4><p>A grocery retailer needed a consistent way to flag weak product descriptions across its catalog.</p>
-<details><summary>How I built it</summary><p>For my Purdue capstone, I built a scoring pipeline for grammar, sentiment, relevance and readability. I also streamlined optical character recognition to extract text from product images.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">83% accuracy on text extraction</span></div></article>
-<article class="project" data-group="0">
-<div class="project-tag">Tredence · Excel · VBA</div>
-<h4>Dashboard release checks</h4><p>Analysts spent hours comparing development and production data before dashboard releases.</p>
-<details><summary>How I built it</summary><p>I wrote a tool that pairs rows by a shared key, matches columns, calculates a match rate and flags mismatches down to individual cells.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Teams can check a release themselves and isolate discrepancies</span></div></article>
-<article class="project" data-group="1">
-<div class="project-tag">Tredence · Shapley decomposition · Pricing</div>
-<h4>What moved the price gap?</h4><p>Merchants needed to know why the gap between their prices and the market changed when both sides moved.</p>
-<details><summary>How I built it</summary><p>I separated the contributions of retailer prices, competitor prices, sales mix and assortment. Merchants could investigate individual products and bring specific evidence to supplier negotiations.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Seven markets and more than one million product codes</span></div></article>
-<article class="project" data-group="1">
-<div class="project-tag">BENlabs · A/B testing · Segmentation</div>
-<h4>International subscription pricing</h4><p>A single global pricing approach overlooked differences in local purchasing power.</p>
-<details><summary>How I built it</summary><p>I grouped markets into four purchasing-power clusters and tested subscription prices. After rollout, revenue grew 37% year over year and subscriptions grew 27% month over month.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">37% annual revenue growth and 27% monthly subscription growth</span></div></article>
-<article class="project" data-group="1">
-<div class="project-tag">BENlabs · Customer acquisition cost · Lifetime value</div>
-<h4>Where to spend the next advertising dollar</h4><p>The acquisition team needed to understand which channels brought in customers worth the cost of acquiring them.</p>
-<details><summary>How I built it</summary><p>I worked with marketing, sales and product to define acquisition cost and customer lifetime value. We used those measures to identify inefficient spend and redirect investment.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Prioritized channels returning at least $2 per $1 spent</span></div></article>
-<article class="project" data-group="2">
-<div class="project-tag">Tredence · Synthetic control · Propensity score matching</div>
-<h4>Did loyalty membership change behavior?</h4><p>Members may already be more loyal before they enroll. Comparing them directly with nonmembers can overstate program returns.</p>
-<details><summary>How I built it</summary><p>I matched customers with similar characteristics and used synthetic control to estimate what would have happened without the program. The results informed retention plans and marketing investment.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Evaluated a program with 7M+ members</span></div></article>
-<article class="project" data-group="2">
-<div class="project-tag">Tredence · Python · SQL · BigQuery</div>
-<h4>Retail media performance reporting</h4><p>Campaign, inventory and conversion data needed to line up before advertisers could compare performance across channels.</p>
-<details><summary>How I built it</summary><p>I rebuilt the data model and the ingestion and validation steps behind it, giving teams a consistent basis for product-level performance reports.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Reporting covers $60M+ in annual advertising spend</span></div></article>
-<article class="project" data-group="2">
-<div class="project-tag">BENlabs · Segment · Amplitude · Attribution</div>
-<h4>From first click to subscription</h4><p>The team lacked a clear view of where potential subscribers dropped out and which marketing touchpoints influenced conversion.</p>
-<details><summary>How I built it</summary><p>I implemented event tracking in Segment and Amplitude and built multi-touch attribution so marketing could compare acquisition channels alongside funnel behavior.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Attribution for a $5M annual media budget</span></div></article>
-<article class="project" data-group="2">
-<div class="project-tag">LifeSeasons · Tableau · Marketing analytics</div>
-<h4>Executive reporting in two hours</h4><p>The CMO relied on 12 manual reports that took two days to assemble in Excel.</p>
-<details><summary>How I built it</summary><p>I consolidated them into a Tableau pipeline and built reporting for about 1,500 direct-mail campaigns, giving leadership a shared view of marketing performance.</p></details>
-<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Reporting time fell from two days to two hours</span></div></article>
-</div></section><section id="skills" class="content reveal "><div class="section-header"><span class="section-num">04.</span><h3>Skills &amp; tools</h3></div>
-<div class="skills-group"><h5>Applied AI</h5><div class="tag-cloud"><span class="tag">Gemini API</span><span class="tag">OpenAI API</span><span class="tag">Claude API</span><span class="tag">LLM tool calling</span><span class="tag">Gradio</span><span class="tag">Hugging Face</span></div></div>
-<div class="skills-group"><h5>Programming &amp; Data</h5><div class="tag-cloud"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">BigQuery</span><span class="tag">Databricks</span></div></div>
-<div class="skills-group"><h5>Business Strategy</h5><div class="tag-cloud"><span class="tag">Pricing strategy</span><span class="tag">Monetization</span><span class="tag">Customer economics</span><span class="tag">Investment allocation</span></div></div>
-<div class="skills-group"><h5>Experimentation</h5><div class="tag-cloud"><span class="tag">A/B testing</span><span class="tag">Synthetic control</span><span class="tag">Propensity score matching</span><span class="tag">Causal inference</span></div></div>
-<div class="skills-group"><h5>Analytics Engineering</h5><div class="tag-cloud"><span class="tag">ETL</span><span class="tag">Azure Data Factory</span><span class="tag">Data validation</span><span class="tag">Metric definitions</span><span class="tag">Tableau</span><span class="tag">Segment</span><span class="tag">Amplitude</span></div></div>
-<div class="skills-group"><h5>Leadership</h5><div class="tag-cloud"><span class="tag">Roadmap ownership</span><span class="tag">Requirements gathering</span><span class="tag">Stakeholder management</span><span class="tag">Mentoring</span><span class="tag">Cross-functional delivery</span></div></div>
-</section><section id="education" class="content reveal experience"><div class="section-header"><span class="section-num">05.</span><h3>Education &amp; certifications</h3></div>
-<div class="role"><div class="role-head"><div class="role-title">Purdue University</div><div class="role-dates">Jun 2022 – May 2023</div></div><div class="role-loc">M.S. in Business Analytics &amp; Information Management</div></div><div class="role"><div class="role-head"><div class="role-title">SRM Institute of Science and Technology</div><div class="role-dates">2015 – 2019</div></div><div class="role-loc">B.Tech in Mechanical Engineering</div></div><div class="skills-group"><h5>Certifications</h5><div class="tag-cloud"><span class="tag">Tableau Desktop Specialist</span><span class="tag">Google AI Essentials</span><span class="tag">AI Aware Program</span><span class="tag">2022 Complete Python Bootcamp</span></div></div>
-</section>
-  <section id="contact" class="content reveal">
-    <div class="contact-card">
-      <div class="kicker">let's talk</div>
-      <h4>Have a role in mind?</h4>
-      <p>
-        I’m open to analytics leadership, business strategy and operations, solutions consulting and applied AI roles, including forward-deployed work. I’m especially interested in working directly with customers to build and launch tools they use every day.
-      </p>
-      <a href="mailto:suneetabraham.in@gmail.com" class="email-btn">Say hello →</a>
-      <div class="socials">
-        <a href="mailto:suneetabraham.in@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/suneet-abraham" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="tel:+14793671947">+1 479 367 1947</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    Designed and built by Suneet Abraham · 2026
-  </footer>
-
-</main>
-
-<!-- Floating digital-twin chat widget -->
-<button class="twin-launcher" id="twinLauncher" aria-label="Chat with Abe's AI twin">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-  <span class="twin-launcher-label">Ask my AI twin</span>
-</button>
-
-<div class="twin-widget" id="twinWidget" role="dialog" aria-label="Chat with Abe's AI twin">
-  <div class="twin-widget-head">
-    <div class="avatar">SA</div>
-    <div class="meta">
-      <span class="name">Abe's AI twin</span>
-      <span class="status"><span class="dot"></span> Ask me about my work</span>
-    </div>
-    <button class="close" id="twinClose" aria-label="Close chat">&#10005;</button>
-  </div>
-  <div class="twin-widget-body" id="twinBody">
-    <div class="twin-loading">Loading…</div>
-  </div>
-</div>
-
+<main><div class="hero">
+<div><div class="tag">Analytics &amp; applied AI</div>
+<h1>Suneet<br><em>Abraham</em><span>.</span></h1>
+<p>I lead analytics projects at Tredence. For more than six years, I’ve built tools that help teams in retail, SaaS, and consumer goods set prices and measure growth.</p>
+<div class="actions"><a class="pill primary" href="#work">View work <span>↓</span></a><button class="pill ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1-6A9 9 0 1 1 21 11Z"/><path d="M8 11h1m2 0h1m2 0h1" stroke-linecap="round"/></svg>Ask my AI twin</button></div></div>
+<figure aria-hidden="true"><canvas id="terrain"></canvas></figure></div>
+<div class="stats"><div><b>37%</b><span>Year-over-year revenue growth after repricing</span></div>
+<div><b>$60M+</b><span>Annual ad spend covered by performance reporting</span></div>
+<div><b>7M+</b><span>Members in the loyalty program I evaluated</span></div>
+<div><b>1M+</b><span>Product codes analyzed across seven markets</span></div></div>
+<section id="work"><div class="tag">01 / Projects</div><div class="title"><h2>Selected work</h2>
+<div class="filters"><button aria-pressed="true" data-key="All">Featured</button><button data-key="Applied">Applied AI</button><button data-key="Business">Strategy</button><button data-key="Measurement">Measurement</button></div></div>
+<details class="case" data-group="Applied">
+  <summary><div class="art"><canvas data-art="0" aria-hidden="true"></canvas></div>
+  <div><small>Tredence &nbsp; / &nbsp; Gemini · BigQuery · SQL</small><h3>A pricing assistant for merchants</h3><p>Routine questions answered in minutes instead of days</p></div><span class="plus"></span></summary>
+  <div class="story"><p>Merchants had to search 12 dashboards or wait for an analyst to answer routine pricing questions.</p><p>I worked with merchants to define the questions they asked most often. I connected a conversational interface to BigQuery using the same SQL and metric definitions as the dashboards, so merchants could ask questions in their own words.</p></div></details>
+<details class="case" data-group="Business">
+  <summary><div class="art"><canvas data-art="2" aria-hidden="true"></canvas></div>
+  <div><small>BENlabs &nbsp; / &nbsp; A/B testing · Segmentation</small><h3>International subscription pricing</h3><p>Revenue grew 37% year over year, and subscriptions grew 27% month over month.</p></div><span class="plus"></span></summary>
+  <div class="story"><p>A single global pricing approach overlooked differences in local purchasing power.</p><p>I grouped markets into four purchasing-power clusters and tested subscription prices. After the rollout, revenue grew 37% year over year, and subscriptions grew 27% month over month.</p></div></details>
+<details class="case" data-group="Measurement">
+  <summary><div class="art"><canvas data-art="1" aria-hidden="true"></canvas></div>
+  <div><small>Tredence &nbsp; / &nbsp; Synthetic control · Propensity score matching</small><h3>Did loyalty membership change behavior?</h3><p>Evaluated a program with 7M+ members</p></div><span class="plus"></span></summary>
+  <div class="story"><p>Customers who enroll may already be more loyal than those who don’t. Comparing them directly with nonmembers can overstate program returns.</p><p>I matched customers with similar characteristics and used synthetic control to estimate what would have happened without the program. The results informed retention plans and marketing investment.</p></div></details>
+<details class="case" data-group="Applied">
+  <summary><div class="art"><canvas data-art="1" aria-hidden="true"></canvas></div>
+  <div><small>Personal project &nbsp; / &nbsp; Python · Claude · Gradio · Hugging Face</small><h3>My AI twin</h3><p>Try it with a question about any project</p></div><span class="plus"></span></summary>
+  <div class="story"><p>I wanted visitors to explore my experience by asking follow-up questions directly on this site.</p><p>I connected Claude to my public career profile, embedded the chat on my website, and added tools to flag unanswered questions and follow-up requests. My website and résumé use the same profile.</p><button class="ask">Ask my AI twin ↗</button></div></details>
+<details class="case" data-group="Applied">
+  <summary><div class="art"><canvas data-art="2" aria-hidden="true"></canvas></div>
+  <div><small>Purdue capstone &nbsp; / &nbsp; NLP · OpenAI API · Azure Computer Vision</small><h3>Product descriptions at catalog scale</h3><p>83% accuracy in text extraction</p></div><span class="plus"></span></summary>
+  <div class="story"><p>A grocery retailer needed a consistent way to flag weak product descriptions across its catalog.</p><p>For my Purdue capstone, I built a scoring pipeline for grammar, sentiment, relevance, and readability. I also streamlined optical character recognition to extract text from product images.</p></div></details>
+<details class="case" data-group="Applied">
+  <summary><div class="art"><canvas data-art="0" aria-hidden="true"></canvas></div>
+  <div><small>Tredence &nbsp; / &nbsp; Excel · VBA</small><h3>Dashboard release checks</h3><p>Teams can check a release themselves and isolate discrepancies</p></div><span class="plus"></span></summary>
+  <div class="story"><p>Analysts spent hours comparing development and production data before dashboard releases.</p><p>I wrote a tool that pairs rows by a shared key, matches columns, calculates a match rate, and flags mismatches down to individual cells.</p></div></details>
+<details class="case" data-group="Business">
+  <summary><div class="art"><canvas data-art="1" aria-hidden="true"></canvas></div>
+  <div><small>Tredence &nbsp; / &nbsp; Shapley decomposition · Pricing</small><h3>What moved the price gap?</h3><p>Seven markets and more than one million product codes</p></div><span class="plus"></span></summary>
+  <div class="story"><p>Merchants needed to know why the gap between their prices and the market changed when both sides moved.</p><p>I separated the contributions of retailer prices, competitor prices, sales mix, and assortment. Merchants could investigate individual products and bring specific evidence to supplier negotiations.</p></div></details>
+<details class="case" data-group="Business">
+  <summary><div class="art"><canvas data-art="0" aria-hidden="true"></canvas></div>
+  <div><small>BENlabs &nbsp; / &nbsp; Customer acquisition cost · Lifetime value</small><h3>Where to spend the next advertising dollar</h3><p>Prioritized channels returning at least $2 per $1 spent</p></div><span class="plus"></span></summary>
+  <div class="story"><p>The acquisition team needed to understand which channels brought in customers worth the cost of acquiring them.</p><p>I worked with the marketing, sales, and product teams to define acquisition cost and customer lifetime value. We used those measures to identify inefficient spend and redirect investment.</p></div></details>
+<details class="case" data-group="Measurement">
+  <summary><div class="art"><canvas data-art="2" aria-hidden="true"></canvas></div>
+  <div><small>Tredence &nbsp; / &nbsp; Python · SQL · BigQuery</small><h3>Retail media performance reporting</h3><p>Reporting covers $60M+ in annual advertising spend</p></div><span class="plus"></span></summary>
+  <div class="story"><p>Campaign, inventory, and conversion data needed to line up before advertisers could compare performance across channels.</p><p>I rebuilt the data model and the ingestion and validation steps behind it, giving teams a consistent basis for product-level performance reports.</p></div></details>
+<details class="case" data-group="Measurement">
+  <summary><div class="art"><canvas data-art="0" aria-hidden="true"></canvas></div>
+  <div><small>BENlabs &nbsp; / &nbsp; Segment · Amplitude · Attribution</small><h3>From first click to subscription</h3><p>Attribution for a $5M annual media budget</p></div><span class="plus"></span></summary>
+  <div class="story"><p>The team lacked a clear view of where potential subscribers dropped out and which marketing touchpoints influenced conversion.</p><p>I implemented event tracking in Segment and Amplitude and built multi-touch attribution so the marketing team could compare acquisition channels alongside funnel behavior.</p></div></details>
+<details class="case" data-group="Measurement">
+  <summary><div class="art"><canvas data-art="1" aria-hidden="true"></canvas></div>
+  <div><small>LifeSeasons &nbsp; / &nbsp; Tableau · Marketing analytics</small><h3>Executive reporting in two hours</h3><p>Reporting time fell from two days to two hours</p></div><span class="plus"></span></summary>
+  <div class="story"><p>The CMO relied on 12 manual reports that took two days to assemble in Excel.</p><p>I consolidated them into a Tableau pipeline and built reporting for about 1,500 direct-mail campaigns, giving leadership a shared view of marketing performance.</p></div></details>
+<button class="pill" id="more">Explore all 11 projects ↓</button></section>
+<section id="experience"><div class="tag">02 / Career</div><h2>Experience</h2><details class="job"><summary><time>Jan 2025 – Present</time><div><h3>Tredence</h3><p>Associate Manager, Analytics</p></div><span class="plus"></span></summary>
+  <div class="story"><small>Enterprise consulting · Remote</small><ul><li>Led the pricing analytics roadmap and coordinated launches with engineering, sales, and product teams. Built a Shapley model to explain price gaps across seven markets and 1M+ product codes.</li><li>Built a pricing assistant with Gemini, BigQuery, and the SQL behind 12 dashboards. It cut response times for routine questions from days to minutes.</li><li>Estimated incremental returns for a loyalty program with 7M+ members using synthetic control and propensity score matching. The findings informed retention strategy and marketing investment.</li><li>Rebuilt the data pipeline for retail media reports covering $60M+ in annual ad spend.</li></ul></div></details>
+<details class="job"><summary><time>Aug 2024 – Jan 2025</time><div><h3>LifeSeasons</h3><p>Senior Data Analyst</p></div><span class="plus"></span></summary>
+  <div class="story"><small>Consumer goods · Bentonville, AR</small><ul><li>Reported to the CMO as the sole data hire. Combined 12 manual KPI reports into one Tableau pipeline, cutting reporting time from two days to two hours.</li><li>Built a direct-mail pipeline covering about 1,500 campaigns so the marketing team could compare performance across channels.</li></ul></div></details>
+<details class="job"><summary><time>Jun 2023 – Jul 2024</time><div><h3>BENlabs (TubeBuddy)</h3><p>Senior Marketing Analyst</p></div><span class="plus"></span></summary>
+  <div class="story"><small>Subscription software · Chicago, IL</small><ul><li>Redesigned subscription pricing across four purchasing-power groups. After the rollout, revenue grew 37% year over year, and subscriptions grew 27% month over month.</li><li>Built multi-touch attribution for a $5M annual advertising budget. Modeled acquisition cost and lifetime value to guide spending toward channels returning at least $2 per $1 spent.</li><li>Used Python and the OpenAI API to analyze 7,000+ product reviews and identify eight priorities for the product roadmap.</li></ul></div></details>
+<details class="job"><summary><time>Jan 2023 – Apr 2023</time><div><h3>Purdue University</h3><p>Advanced Analytics Consultant (Capstone)</p></div><span class="plus"></span></summary>
+  <div class="story"><small>Graduate capstone with a grocery retailer</small><ul><li>Built a natural language processing pipeline using the ChatGPT API to score product descriptions for grammar, sentiment, relevance, and readability. Improved an Azure Computer Vision OCR workflow that reached 83% accuracy.</li></ul></div></details>
+<details class="job"><summary><time>Jul 2019 – May 2022</time><div><h3>Mu Sigma</h3><p>Data Analyst to Senior Data Analyst</p></div><span class="plus"></span></summary>
+  <div class="story"><small>Retail and consumer goods · Bangalore, India</small><ul><li>Led a five-person team supporting 20+ global markets and 15+ Tableau dashboards for 60+ stakeholders. Automated data loads with Azure Data Factory, reducing processing time per market from eight hours to two.</li><li>Designed and evaluated e-commerce A/B tests on ad placement and page layout. Mentored 50+ new hires on business intelligence standards.</li></ul></div></details></section>
+<section id="about"><div class="split"><div><div class="tag">03 / About</div><h2>How I work</h2><small>Bentonville, AR · Open to relocation</small></div><article><p>When a merchant asks why a price gap widened, I start with the decision they need to make. Should they change a price, review the product mix, or take a closer look at a supplier agreement? That question shaped both the model I built and the way merchants use it.</p>
+<p>I’ve led a five-person analytics team, worked as the sole data hire reporting to a CMO, and partnered with engineering, sales, and product teams to launch analytics tools. I enjoy working with a team to understand a problem and building a tool they can use on their own.</p></article></div>
+<details><summary>Skills &amp; tools<span class="plus"></span></summary><div class="story"><div><strong>Applied AI</strong><p>Gemini API · OpenAI API · Claude API · LLM tool calling · Gradio · Hugging Face</p></div>
+<div><strong>Programming &amp; Data</strong><p>Python · SQL · pandas · scikit-learn · BigQuery · Databricks</p></div>
+<div><strong>Business Strategy</strong><p>Pricing strategy · Monetization · Customer economics · Investment allocation</p></div>
+<div><strong>Experimentation</strong><p>A/B testing · Synthetic control · Propensity score matching · Causal inference</p></div>
+<div><strong>Analytics Engineering</strong><p>ETL · Azure Data Factory · Data validation · Metric definitions · Tableau · Segment · Amplitude</p></div>
+<div><strong>Leadership</strong><p>Roadmap ownership · Requirements gathering · Stakeholder management · Mentoring · Cross-functional delivery</p></div></div></details>
+<details><summary>Education &amp; certifications<span class="plus"></span></summary><div class="story"><p><strong>Purdue University</strong><br>M.S. in Business Analytics &amp; Information Management<br>Jun 2022 – May 2023</p>
+<p><strong>SRM Institute of Science and Technology</strong><br>B.Tech in Mechanical Engineering<br>2015 – 2019</p>
+<p><strong>Certifications</strong><br>Tableau Desktop Specialist · Google AI Essentials · AI Aware Program · 2022 Complete Python Bootcamp</p></div></details></section>
+<section id="contact"><div class="tag">04 / Contact</div><h2>Let’s talk.</h2><p>I’m open to roles in analytics leadership, business strategy and operations, solutions consulting, and applied AI. I’m especially interested in forward-deployed roles where I can work directly with customers to build tools they use every day.</p>
+<div class="actions"><a class="pill" href="mailto:suneetabraham.in@gmail.com">Email me ↗</a><a class="pill" href="https://linkedin.com/in/suneet-abraham">LinkedIn ↗</a><a class="pill" href="tel:+14793671947">Call me ↗</a><button class="pill ask" style="color:white">Ask my AI twin</button></div></section>
+</main><footer><span>© 2026 Suneet Abraham</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Suneet’s AI twin"><div class="top"><a href="https://suneetabraham-twin.hf.space/" target="_blank" rel="noopener">Abe’s AI twin ↗</a><button aria-label="Close">×</button></div></dialog>
 <script>
-  document.querySelectorAll('.filters button').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.filters button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-      document.querySelectorAll('.project').forEach(el => {
-        el.hidden = button.dataset.group !== 'all' && el.dataset.group !== button.dataset.group;
-      });
-    });
-  });
-  // Scroll progress bar
-  const progress = document.getElementById('scrollProgress');
-  window.addEventListener('scroll', () => {
-    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-    progress.style.width = pct + '%';
-  });
-
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.01 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Side nav active state
-  const sideLinks = document.querySelectorAll('nav.side a');
-  const sections = ['about','work','projects','skills','education','contact'].map(id => document.getElementById(id));
-  const sideObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        sideLinks.forEach(a => {
-          a.classList.toggle('active', a.dataset.sec === entry.target.id);
-        });
-      }
-    });
-  }, { threshold: 0.05 });
-  sections.forEach(s => s && sideObserver.observe(s));
-
-  // Subtle cursor-based orb movement on larger screens
-  if (window.innerWidth > 900) {
-    const orbs = document.querySelectorAll('.bg-orb');
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 40;
-      const y = (e.clientY / window.innerHeight - 0.5) * 40;
-      orbs.forEach((orb, i) => {
-        const factor = (i + 1) * 0.5;
-        orb.style.setProperty('--mx', (x * factor) + 'px');
-        orb.style.setProperty('--my', (y * factor) + 'px');
-      });
-    });
-  }
-
-  // Floating digital-twin chat widget
-  (function () {
-    const launcher = document.getElementById('twinLauncher');
-    const widget = document.getElementById('twinWidget');
-    const closeBtn = document.getElementById('twinClose');
-    const body = document.getElementById('twinBody');
-    if (!launcher || !widget || !body) return;   // widget markup not on page
-    const loading = body.querySelector('.twin-loading');
-    let mounted = false;
-
-    const hideLoading = () => {
-      if (loading) loading.classList.add('done');
-    };
-
-    // Lazy-mount the Gradio app on first open so the Space isn't loaded until needed.
-    const mount = () => {
-      if (mounted) return;
-      mounted = true;
-      const app = document.createElement('gradio-app');
-      app.setAttribute('src', 'https://suneetabraham-twin.hf.space');
-      app.style.width = '100%';
-      app.style.height = '100%';
-      app.style.display = 'block';
-      // Gradio fires these when the Space is ready; also fall back on a timeout.
-      app.addEventListener('render', hideLoading);
-      app.addEventListener('loaded', hideLoading);
-      body.appendChild(app);
-      // If the custom element wraps an iframe later, size that too.
-      const syncFrame = () => {
-        const frame = app.querySelector('iframe') || body.querySelector('iframe');
-        if (frame) {
-          frame.style.width = '100%';
-          frame.style.height = '100%';
-          frame.style.border = '0';
-          frame.style.display = 'block';
-          frame.addEventListener('load', hideLoading, { once: true });
-          hideLoading();
-        }
-      };
-      setTimeout(syncFrame, 300);
-      setTimeout(syncFrame, 1200);
-      setTimeout(hideLoading, 4000);
-      new MutationObserver(syncFrame).observe(app, { childList: true, subtree: true });
-    };
-    const open = () => { mount(); widget.classList.add('open'); launcher.classList.add('hide'); };
-    const close = () => { widget.classList.remove('open'); launcher.classList.remove('hide'); };
-    launcher.addEventListener('click', open);
-    document.querySelector('#demo').addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && widget.classList.contains('open')) close();
-    });
-  })();
+const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+function filter(key,full=false){
+ all('.case').forEach((el,i)=>el.hidden=key==='All'?!full&&i>=3:el.dataset.group!==key);
+ all('.filters button').forEach(btn=>btn.setAttribute('aria-pressed',!full&&btn.dataset.key===key));
+ one('#more').hidden=key!=='All'||full;
+}
+filter('All');
+all('.filters button').forEach(btn=>btn.onclick=()=>filter(btn.dataset.key));
+one('#more').onclick=()=>filter('All',true);
+const menu=one('#menu'),nav=one('nav');
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+const chat=one('dialog');
+all('.ask').forEach(btn=>btn.onclick=()=>{
+ if(!chat.querySelector('iframe')){
+ const f=document.createElement('iframe');f.title='AI twin';f.src='https://suneetabraham-twin.hf.space/';chat.append(f)}
+ chat.showModal();
+});
+one('dialog button').onclick=()=>chat.close();
 </script>
-
-</body>
-</html>
+<script>
+function surface(el,w,h){
+ el.width=w*2;el.height=h*2;
+ const c=el.getContext('2d');c.scale(2,2);return c;
+}
+const c=surface(one('#terrain'),700,540);
+function line(x,y,u,v,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()}
+for(let x=36;x<680;x+=12)for(let y=36;y<515;y+=12)dot(x,y,.85,'#becfc7');
+const sun=c.createLinearGradient(0,58,0,315);
+sun.addColorStop(0,'#e95327');sun.addColorStop(1,'#ffad60');
+dot(451,185,127,sun);
+let seed=43;
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+for(let i=0;i<32000;i++){
+ let x=rand()*254-127,y=rand()*254-127;
+ if(x*x+y*y<16000)dot(x+451,y+185,.65,rand()<.5?'#6c281a25':'#fffbe027');
+}
+const bell=t=>Math.exp(-t*t);
+function point(u,t){
+ let x=9+u*683;
+ let y=321+138*t-161*bell((u-.36-.14*t)/.153)*bell((t-.19)/.39)-119*bell((u-.83+.12*t)/.19)*bell((t-.56)/.47)-52*bell((u-.15)/.18)*bell((t-.68)/.32)+13*Math.sin(u*15+t*7)+20*Math.sin(u*6-t*5);
+ return [x,y]
+}
+for(let j=0;j<108;j++){
+ let t=j/107;
+ c.beginPath();
+ for(let i=0;i<=240;i++){let [x,y]=point(i/240,t);c.lineTo(x,y)}
+ c.lineTo(700,530);c.lineTo(0,530);c.closePath();c.fillStyle='#f9f8f3';c.fill();
+ for(let i=0;i<=240;i++){
+ let u=i/240,[x,y]=point(u,t),fade=Math.min(1,Math.min(u,1-u)*13)*(1-.65*t**8);
+ c.globalAlpha=fade;
+ dot(x,y,(.77+.76*t)*(.9+.2*Math.sin(8*u+t*5)),t<.3?'#0d6864':'#073d40');
+ if(i<240){const [a,b]=point((i+1)/240,t);line(x,y,a,b,'#125153',.47+.48*t)}
+ }
+ c.globalAlpha=1;
+}
+for(let [x,y] of [[36,60],[660,60],[36,504],[660,504]]){
+ line(x-6,y,x+6,y,'#66857c');line(x,y-6,x,y+6,'#66857c')
+}
+for(const [u,t,h] of [[.195,.41,102],[.394,.19,67],[.716,.68,112]]){
+ let [x,y]=point(u,t);
+ c.setLineDash([3,4]);line(x,y-h,x,y,'#143637',1.25);c.setLineDash([]);
+ dot(x,y,6,'#f9f8f3');dot(x,y,4,'#eb592d');dot(x,y-h,3.5,'#133e42')
+}
+for(const el of all('.art canvas')){
+ const a=surface(el,440,220),k=+el.dataset.art;
+ a.fillStyle=['#103e40','#f4d8be','#c7e2d9'][k];a.fillRect(0,0,440,220);
+ for(let i=0;i<36;i++){
+  a.beginPath();a.strokeStyle=['#94d8c6','#bc4824','#0c5b58'][k];a.lineWidth=1.5;
+  if(k===0){a.moveTo(0,18+i*5);a.bezierCurveTo(180,270-i*7,260,-120+i*11,440,35+i*4)}
+  if(k===1){a.arc(110+i*7,196-i*3,60+i*2.6,0,Math.PI*2)}
+  if(k===2){a.moveTo(i*14-65,222);a.lineTo(i*14+30,92+Math.sin(i/5)*55);a.lineTo(i*14+120,-15)}
+  a.stroke();
+ }
+}
+</script></body></html>
