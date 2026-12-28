@@ -1,19 +1,19 @@
-"""Run python _build.py ../twin/career_profile.json with reportlab installed."""
+"""Run python _build.py ../twin/career_profile.json."""
 
 import json
 import sys
 from html import escape as e
 from pathlib import Path
 
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import Paragraph
+# Suneet_Abraham_Resume.pdf is a separately maintained, approved download.
+if not Path("Suneet_Abraham_Resume.pdf").is_file():
+    raise FileNotFoundError("Missing portfolio résumé: Suneet_Abraham_Resume.pdf")
 
 source = Path(sys.argv[1])
 p = json.loads(source.read_text(encoding="utf-8"))
 assert len(p["projects"]) == 11 and len(p["metrics"]) == 6
 assert all(num in str(p["experience"]) for num, *_ in p["metrics"][:-1])
-name, email, url = p["name"], p["email"], p["portfolio"]
+name, url = p["name"], p["portfolio"]
 title = e(name) + " · Analytics Leadership, Business Strategy &amp; Applied AI"
 description = e(p["summary"])
 meta = f'''<title>{title}</title>
@@ -76,82 +76,3 @@ for k, v in {
 for k in ["name", "email", "linkedin", "interests", "location"]:
     layout = layout.replace("@" + k + "@", e(p[k]))
 Path("index.html").write_text(layout)
-
-# A single, text-selectable US Letter page with live links.
-pdf = Canvas("Suneet-Abraham.pdf", pagesize=(612, 792), invariant=1)
-pdf.setTitle(name + " | Analytics and Applied AI")
-pdf.setAuthor(name)
-ink, accent = "#122039", "#00695e"
-y = 758
-
-
-def line(text, size=10, bold=False, color=ink, gap=3):
-    global y
-    para = Paragraph(
-        e(text),
-        ParagraphStyle(
-            "body",
-            fontName="Helvetica-Bold" if bold else "Helvetica",
-            fontSize=size,
-            leading=size * 1.2,
-            textColor=color,
-        ),
-    )
-    height = para.wrap(536, 800)[1]
-    y -= height
-    para.drawOn(pdf, 38, y)
-    y -= gap
-
-
-def label(text):
-    global y
-    y -= 5
-    pdf.setStrokeColor("#b3c8c8")
-    pdf.line(38, y, 574, y)
-    y -= 5
-    line(text.upper(), 10, True, accent, 4)
-
-
-line(name, 23, True)
-line(
-    "Analytics leadership   /   Business strategy   /   Applied AI", 12, True, accent, 5
-)
-line("   |   ".join([p["location"], p["relocation"], email]), 10)
-for x, link, caption in [
-    (38, url, "Portfolio"),
-    (105, p["linkedin"], "LinkedIn"),
-    (170, "mailto:" + email, "Email"),
-]:
-    pdf.setFillColor(accent)
-    pdf.setFont("Helvetica-Bold", 10)
-    pdf.drawString(x, y - 10, caption)
-    pdf.linkURL(link, (x, y - 13, x + 55, y + 1))
-y -= 17
-line(p["summary"])
-label("Experience")
-for job in p["experience"]:
-    pdf.setFont("Helvetica", 9)
-    pdf.setFillColor(accent)
-    pdf.drawRightString(574, y - 10, job["dates"])
-    line(job["employer"] + "  /  " + job["title"], 10.5, True)
-    for bullet in job["bullets"]:
-        line("•  " + bullet, 10.1, gap=3.5)
-    y -= 3
-label("Personal project")
-line("AI twin  |  " + p["projects"][1][4], 10)
-label("Education and certifications")
-for school, degree, dates in p["education"]:
-    line(f"{school}  |  {degree}  |  {dates}", 9.5)
-line("  ·  ".join(p["certifications"]), 9.5)
-label("Selected tools and methods")
-line(
-    "  ·  ".join(
-        p["skills"]["Programming & Data"]
-        + p["skills"]["Applied AI"]
-        + p["skills"]["Experimentation"]
-    ),
-    9.5,
-)
-print("Bottom margin", y)
-assert y >= 24
-pdf.save()
