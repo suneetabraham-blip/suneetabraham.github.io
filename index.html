@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Suneet Abraham · Senior Analytics Professional</title>
-<meta name="description" content="Senior analytics professional. Pricing, experimentation, causal measurement. Shipped a Shapley price-gap method across 7 Walmart International markets. Drove 37% revenue growth at BENlabs." />
+<title>Suneet Abraham · Analytics Leadership, Business Strategy &amp; Applied AI</title>
+<meta name="description" content="I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.">
+<link rel="canonical" href="https://suneetabraham-blip.github.io/suneetabraham.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suneet Abraham · Analytics Leadership, Business Strategy &amp; Applied AI">
+<meta property="og:description" content="I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.">
+<meta property="og:url" content="https://suneetabraham-blip.github.io/suneetabraham.github.io/">
+<meta property="og:image" content="https://suneetabraham-blip.github.io/suneetabraham.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -849,6 +856,45 @@
     .stat { border-right: none !important; border-bottom: 1px solid var(--line); padding: 16px 0 !important; margin: 0 !important; }
     .stat:last-child { border-bottom: none; }
   }
+
+  .hero { padding-top: 20px; }
+  .hero h2 { font-size:clamp(1.7rem,4vw,2.65rem); line-height:1.14; text-wrap:balance; max-width:850px }
+  .stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); padding:1px; border:0; border-radius:16px; overflow:hidden }
+  .stats .stat:nth-child(n) { padding:22px !important; margin:0 !important; border:0 !important; background:#0e131f }
+  .stats .stat:last-child .num { font-size:clamp(17px,2vw,25px); line-height:40px }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px }
+  .filters button, #demo { background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:24px; font:inherit; font-size:14px; padding:10px 15px; cursor:pointer }
+  .filters [aria-pressed=true],.filters button:hover,#demo:hover { background:var(--accent); color:var(--bg) }
+  .project summary { color:var(--accent); font-size:14px; cursor:pointer; padding:8px 0 }
+  .project details[open] summary { margin-bottom:8px }
+  .project[hidden] { display:none }
+  .project .impact { flex-wrap:wrap }
+  .project .impact .value {flex:1; min-width:150px}
+  .project #demo { margin-top:16px }
+  .experience .role-head, .contact-card .socials {flex-wrap:wrap}
+  #education .role {padding:20px 0}
+  #education .skills-group {margin-top:24px}
+  section[id] {scroll-margin-top:95px}
+  .twin-widget {max-height:calc(100dvh - 36px)}
+  @media(max-width:1100px){header.top .nav-links {display:none}}
+  @media(max-width:760px){
+    .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats .stat:nth-child(n) {padding:14px !important}
+    .stat .num {font-size:29px}
+    .stats .stat:last-child .num {font-size:16px;line-height:1.25}
+    .hero h1 {font-size:clamp(2rem,9vw,3rem)}
+    .hero .cta {flex-wrap:wrap;gap:10px}
+    .project {padding:20px}
+    section.content h3 {font-size:24px;white-space:normal}
+    section.content .section-header::after {display:none}
+    header.top {padding:14px 16px}
+    header.top .logo {font-size:15px}
+    .twin-widget {height:80dvh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero *, .reveal {animation:none!important;opacity:1!important;transform:none!important}
+    html {scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
@@ -866,6 +912,7 @@
     <a href="#work"><span class="num">02.</span> Work</a>
     <a href="#projects"><span class="num">03.</span> Projects</a>
     <a href="#skills"><span class="num">04.</span> Skills</a>
+    <a href="#education"><span class="num">05.</span> Education</a>
   </nav>
   <a href="#contact" class="resume-btn">Get in touch</a>
 </header>
@@ -875,309 +922,119 @@
   <a href="#work" data-sec="work">Work</a>
   <a href="#projects" data-sec="projects">Projects</a>
   <a href="#skills" data-sec="skills">Skills</a>
+  <a href="#education" data-sec="education">Education</a>
   <a href="#contact" data-sec="contact">Contact</a>
 </nav>
 
 <main>
 
-  <section class="hero">
-    <p class="hello">Hi I am</p>
-    <h1>Suneet Abraham.</h1>
-    <h2>I build <span class="highlight">pricing systems</span> and <span class="highlight">measurement frameworks</span> that move revenue.</h2>
-    <p class="intro">
-      Six years in analytics. Currently at Tredence leading pricing, loyalty, and retail media analytics across three Fortune 100 client engagements. Specialist in causal measurement, experimentation design, and applied AI for analytics.
-    </p>
-    <div class="cta">
-      <a href="#projects" class="btn primary">See featured work →</a>
-      <a href="#contact" class="btn ghost">Get in touch</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="num">37%</div>
-        <div class="label">Revenue lift at BENlabs</div>
-        <div class="ctx">Pricing</div>
-      </div>
-      <div class="stat">
-        <div class="num">7M+</div>
-        <div class="label">Customers measured for loyalty</div>
-        <div class="ctx">Causal</div>
-      </div>
-      <div class="stat">
-        <div class="num">$60M+</div>
-        <div class="label">Annual ad spend modeled</div>
-        <div class="ctx">Retail media</div>
-      </div>
-      <div class="stat">
-        <div class="num">7</div>
-        <div class="label">Markets live on pricing model</div>
-        <div class="ctx">Pricing</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="content reveal">
-    <div class="section-header">
-      <span class="section-num">01.</span>
-      <h3>About</h3>
-    </div>
-    <div class="about-text">
-      <p>
-        I'm a <strong>senior analytics professional</strong> with six years of experience turning ambiguous business problems into measurable outcomes. I've worked across Fortune 100 retail, high-growth SaaS, and an early-stage CPG, which is a useful range: the same measurement principles scale up and down, and I've operated both as a hands-on builder and as a team lead.
-      </p>
-      <p>
-        My edge is the intersection of <span class="accent-text">pricing strategy</span>, <span class="accent-text">experimentation design</span>, and <span class="accent-text">causal inference</span>. I've shipped a Shapley-value price-gap decomposition across 7 Walmart International markets, rebuilt global pricing at BENlabs around purchasing power parity (37% revenue lift), and measured loyalty program ROI for 7M+ Publix customers using synthetic control.
-      </p>
-      <p>
-        I led a five-person analytics team for two years at Mu Sigma and mentored 50+ new hires on BI standards. Today, I lead analytics delivery across three Fortune 100 client engagements at Tredence, covering pricing, loyalty measurement, and retail media. M.S. in Business Analytics from Purdue, Daniels School of Business.
-      </p>
-    </div>
-  </section>
-
-  <section id="work" class="content reveal experience">
-    <div class="section-header">
-      <span class="section-num">02.</span>
-      <h3>Where I've worked</h3>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
-        <div class="role-title">Associate Manager, CXM Analytics <span class="company">@ Tredence</span></div>
-        <div class="role-dates">Jan 2025 to Present</div>
-      </div>
-      <div class="role-loc">Remote · Fortune 1 retailer engagement</div>
-      <ul class="role-bullets">
-        <li>Built a Shapley-value price-gap decomposition across 7 Walmart International markets (1M+ UPCs); adopted by merchants for CPG supplier negotiations.</li>
-        <li>Measured causal loyalty program ROI for 7M+ Publix customers using synthetic control and propensity score matching.</li>
-        <li>Rebuilt the Ahold Delhaize retail media data model; now measures $60M+ in annual ad spend for CPG clients.</li>
-        <li>Built a Gemini + BigQuery AI agent for pricing analytics that consolidates Q&amp;A across 12 dashboards into one plain-English interface; grounded in team SQL and metric definitions so merchants self-serve instead of waiting on the analytics queue.</li>
-        <li>Built an Excel + VBA dev-vs-production QC tool for dashboard releases: users paste both datasets sharing a first-column key, the macro auto-detects matching schema across the rest, returns match rate, and flags every cell-level divergence. Turned release validation into a self-serve check.</li>
-      </ul>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
-        <div class="role-title">Senior Data Analyst <span class="company">@ LifeSeasons</span></div>
-        <div class="role-dates">Aug 2024 to Jan 2025</div>
-      </div>
-      <div class="role-loc">Bentonville, AR · Early-stage CPG, reported to CMO</div>
-      <ul class="role-bullets">
-        <li>Consolidated 12 manual KPI reports into a real-time Tableau dashboard; cut weekly executive reporting from 2 days to 2 hours.</li>
-        <li>Led two consultants to build a direct-mail data pipeline covering 1,500 campaigns; first cross-channel attribution view the company had.</li>
-      </ul>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
-        <div class="role-title">Senior Analyst, Marketing Analytics <span class="company">@ BENlabs (TubeBuddy)</span></div>
-        <div class="role-dates">Jun 2023 to Jul 2024</div>
-      </div>
-      <div class="role-loc">Chicago, IL · High-growth SaaS</div>
-      <ul class="role-bullets">
-        <li>Drove 37% revenue growth and 27% subscription growth by rebuilding global pricing across 4 purchasing-power-parity market clusters.</li>
-        <li>Stood up Segment and Amplitude from zero; first-ever visibility into funnel, attribution, and abandonment.</li>
-        <li>Built multi-touch attribution and marketing mix models on a $5M annual media budget.</li>
-        <li>Scraped and ran NLP sentiment analysis on 7K+ Google reviews; surfaced 8 roadmap items that lifted app-store rating from the low 3s to 4.5 within 30 days.</li>
-      </ul>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
-        <div class="role-title">Senior Data Analyst <span class="company">@ Mu Sigma (Mars KIND)</span></div>
-        <div class="role-dates">Jun 2020 to May 2022</div>
-      </div>
-      <div class="role-loc">Bangalore, India · Fortune 500 CPG client</div>
-      <ul class="role-bullets">
-        <li>Led a 5-person analytics team for 2 years; owned data pipelines across 22 global markets, DQM, and 15+ Tableau dashboards for 50+ stakeholders.</li>
-        <li>Automated ETL on Azure Data Factory; reduced workload 86% and lead time 50%.</li>
-        <li>Tableau SME for the business unit; set BI standards and mentored 50+ new hires.</li>
-      </ul>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
-        <div class="role-title">Data Analyst <span class="company">@ Mu Sigma (Walmart)</span></div>
-        <div class="role-dates">Jul 2019 to Jun 2020</div>
-      </div>
-      <div class="role-loc">Bangalore, India · Fortune 500 retail client</div>
-      <ul class="role-bullets">
-        <li>Lifted conversion 9% via A/B tests on website layout and ad placement in Adobe Analytics.</li>
-        <li>Improved holiday campaign performance 13% with predictive targeting segments built on 3 prior seasons of engagement.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="projects" class="content reveal">
-    <div class="section-header">
-      <span class="section-num">03.</span>
-      <h3>Featured projects</h3>
-    </div>
-
-    <div class="projects">
-      <div class="project">
-        <div class="project-tag">Pricing · Causal · Production</div>
-        <h4>Shapley-Value Price-Gap Decomposition</h4>
-        <p>
-          The existing price-gap method was limited: 75% of data fell into "both prices changed" and was uninformative. I built a Shapley distribution that decomposes the gap into four components (Walmart's contribution, the rest of the market's, a mixed contribution from units sold, and assortment), pivotable by department, state, region, and UPC.
-        </p>
-        <p>
-          Merchants use it to see whether Walmart is leading or following market price moves in each segment, understand what drove each move, and identify where to push back with CPG suppliers when the data supports it. Rolled out across 7 Walmart International markets and 1M+ UPCs.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">Live across 7 markets · Segment-level leader vs follower view · Drives CPG negotiations</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-tag">GenAI · Gemini · BigQuery · Pricing</div>
-        <h4>Gemini + BigQuery AI Agent for Pricing Analytics</h4>
-        <p>
-          Pricing answers lived across 12 separate dashboards. Merchants had to know which one to open and what filter to apply, and the analytics team became the bottleneck for anything cross-cutting. I built a Gemini-powered agent over BigQuery, grounded in the team's dashboard SQL and metric definitions, so the answer comes back in the same language the dashboards use.
-        </p>
-        <p>
-          One plain-English interface replaces 12 dashboard hunts. Merchants self-serve; the analytics team focuses on the cross-cutting work that actually needed a human.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">12 dashboards into one Q&amp;A interface · Merchant self-serve · Grounded in team SQL + metric definitions</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-tag">Data Quality · Tooling · VBA</div>
-        <h4>Dev-vs-Production Dashboard QC Tool</h4>
-        <p>
-          Validating a dashboard release used to mean an analyst manually diffing dev vs production for hours. I built an Excel + VBA tool that takes the chore off the queue: paste both datasets into one sheet sharing only the first column as a key, and the macro auto-detects matching schema across the rest of the columns, computes overall match rate, and flags every cell-level divergence.
-        </p>
-        <p>
-          Zero configuration from the user. Anchoring on a single shared column and letting the macro do the rest is what made it actually get used by the team.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">Release QC became self-serve · Auto-discovers matching schema · Cell-level diff output</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-tag">Pricing · Experimentation</div>
-        <h4>Global Pricing Rebuild with Purchasing Power Parity</h4>
-        <p>
-          Prices hadn't been updated in two years. I researched YouTube pricing benchmarks, purchase volumes, user volumes, and PPP across markets. Clustered countries into four segments and anchored prices on the best-performing country in each cluster. Staged rollout via A/B tests.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">37% revenue lift · 27% subscription growth</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-tag">Causal · Measurement</div>
-        <h4>Publix Loyalty Program Causal ROI</h4>
-        <p>
-          The loyalty program had no defensible impact estimate. I built a causal measurement pipeline using synthetic control and propensity score matching across 7M+ customers, producing the first statistically defensible ROI the program had. Used to redesign retention strategy and reallocate marketing investment.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">Retention strategy redesigned · First defensible ROI estimate</span>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-tag">Infrastructure · NLP · GenAI</div>
-        <h4>Marketing Analytics Stack from Zero at BENlabs</h4>
-        <p>
-          The marketing team had no measurement infrastructure. I stood up Segment and Amplitude across the site, built multi-touch attribution and marketing mix models on a $5M annual media budget, and scraped 7K+ Google reviews that I cleaned with the OpenAI API and ran through NLP sentiment analysis to surface 8 product roadmap items.
-        </p>
-        <div class="impact">
-          <span class="dot"></span>
-          <span class="label">Impact</span>
-          <span class="value">16.3% YoY sales growth · App-store rating low 3s to 4.5 in 30 days</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="content reveal">
-    <div class="section-header">
-      <span class="section-num">04.</span>
-      <h3>Skills & stack</h3>
-    </div>
-
-    <div class="skills-group">
-      <h5>Analytics & Experimentation</h5>
-      <div class="tag-cloud">
-        <span class="tag">Pricing Optimization</span>
-        <span class="tag">A/B &amp; Multivariate Testing</span>
-        <span class="tag">Shapley Decomposition</span>
-        <span class="tag">Incrementality</span>
-        <span class="tag">Funnel &amp; Cohort Analysis</span>
-        <span class="tag">Feature Adoption</span>
-        <span class="tag">Attribution Modeling</span>
-        <span class="tag">Retail Media Measurement</span>
-        <span class="tag">Loyalty Analytics</span>
-        <span class="tag">LTV / CAC / ROAS</span>
-        <span class="tag">MMM</span>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <h5>Causal Inference</h5>
-      <div class="tag-cloud">
-        <span class="tag">Synthetic Control</span>
-        <span class="tag">Difference-in-Differences</span>
-        <span class="tag">Propensity Score Matching</span>
-        <span class="tag">Regression Discontinuity</span>
-        <span class="tag">Quasi-Experimental Design</span>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <h5>Tools & Platforms</h5>
-      <div class="tag-cloud">
-        <span class="tag">SQL</span>
-        <span class="tag">Python</span>
-        <span class="tag">pandas</span>
-        <span class="tag">scikit-learn</span>
-        <span class="tag">statsmodels</span>
-        <span class="tag">BigQuery</span>
-        <span class="tag">Tableau</span>
-        <span class="tag">Power BI</span>
-        <span class="tag">Amplitude</span>
-        <span class="tag">Segment</span>
-        <span class="tag">Adobe Analytics</span>
-        <span class="tag">Azure Data Factory</span>
-        <span class="tag">Azure Computer Vision</span>
-        <span class="tag">Databricks</span>
-        <span class="tag">Gemini</span>
-        <span class="tag">OpenAI API</span>
-        <span class="tag">Excel / VBA</span>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <h5>Leadership</h5>
-      <div class="tag-cloud">
-        <span class="tag">Team Leadership</span>
-        <span class="tag">Mentoring (50+)</span>
-        <span class="tag">Stakeholder Management</span>
-        <span class="tag">BI Standards</span>
-        <span class="tag">Cross-functional Delivery</span>
-      </div>
-    </div>
-  </section>
-
+<section class="hero">
+<p class="hello">Bentonville, AR · Open to relocation</p>
+<h1>Suneet Abraham.</h1>
+<h2>I build <span class="highlight">analytics products</span> and <span class="highlight">AI solutions</span> that help businesses make better decisions.</h2>
+<p class="intro">I’ve spent 6+ years in analytics across retail, SaaS and consumer goods. At Tredence, I lead pricing analytics and marketing measurement for enterprise retailers. I built an AI assistant that helps merchants answer pricing questions in minutes instead of days.</p>
+<div class="cta"><a href="#projects" class="btn primary">See featured work →</a>
+<a href="Suneet-Abraham.pdf" download class="btn ghost">Download résumé ↓</a></div>
+<div class="stats"><div class="stat"><div class="num">37%</div><div class="label">Year-over-year revenue growth after repricing</div><div class="ctx">TubeBuddy</div></div>
+<div class="stat"><div class="num">27%</div><div class="label">Month-over-month subscription growth after repricing</div><div class="ctx">TubeBuddy</div></div>
+<div class="stat"><div class="num">$60M+</div><div class="label">Annual ad spend covered by performance reporting</div><div class="ctx">Retail media</div></div>
+<div class="stat"><div class="num">7M+</div><div class="label">Members in the loyalty program I evaluated</div><div class="ctx">Customer retention</div></div>
+<div class="stat"><div class="num">1M+</div><div class="label">Product codes analyzed across seven markets</div><div class="ctx">Pricing</div></div>
+<div class="stat"><div class="num">Days → minutes</div><div class="label">Time to answer routine pricing questions</div><div class="ctx">Applied AI</div></div>
+</div></section><section id="about" class="content reveal "><div class="section-header"><span class="section-num">01.</span><h3>About</h3></div>
+<div class="about-text"><p>When a merchant asks why a price gap widened, I start with the decision they need to make. Should they change a price, review the product mix or take a closer look at a supplier agreement? That question shaped both the model I built and the way merchants use it.</p><p>I’ve led a five-person analytics team, worked as the sole data hire reporting to a CMO and partnered with engineering, sales and product teams to launch analytics tools. I enjoy taking a problem from the first conversation with a business team through to a tool they can use on their own.</p></div></section><section id="work" class="content reveal experience"><div class="section-header"><span class="section-num">02.</span><h3>Experience</h3></div>
+<article class="role"><div class="role-head">
+<div class="role-title">Associate Manager, Analytics <span class="company">@ Tredence</span></div>
+<div class="role-dates">Jan 2025 – Present</div></div>
+<div class="role-loc">Enterprise consulting · Remote</div><ul class="role-bullets"><li>Led the pricing analytics roadmap from merchant interviews through launch with engineering, sales and product teams. Built a Shapley model to explain price gaps across seven markets and 1M+ product codes.</li><li>Built a Gemini and BigQuery assistant grounded in the SQL and definitions behind 12 dashboards. Routine merchant questions went from days to minutes.</li><li>Estimated incremental returns for a loyalty program with 7M+ members using synthetic control and propensity score matching. The findings informed retention strategy and marketing investment.</li><li>Rebuilt ingestion and validation for retail media reporting covering $60M+ in annual ad spend.</li></ul></article>
+<article class="role"><div class="role-head">
+<div class="role-title">Senior Data Analyst <span class="company">@ LifeSeasons</span></div>
+<div class="role-dates">Aug 2024 – Jan 2025</div></div>
+<div class="role-loc">Consumer goods · Bentonville, AR</div><ul class="role-bullets"><li>As the sole data hire reporting to the CMO, combined 12 manual KPI reports into one Tableau pipeline, cutting a two-day Excel process to two hours.</li><li>Built a direct-mail pipeline covering about 1,500 campaigns so marketing could compare performance across channels.</li></ul></article>
+<article class="role"><div class="role-head">
+<div class="role-title">Senior Marketing Analyst <span class="company">@ BENlabs (TubeBuddy)</span></div>
+<div class="role-dates">Jun 2023 – Jul 2024</div></div>
+<div class="role-loc">Subscription software · Chicago, IL</div><ul class="role-bullets"><li>Redesigned subscription pricing across four purchasing-power groups. After rollout, revenue grew 37% year over year and subscriptions grew 27% month over month.</li><li>Built multi-touch attribution for a $5M annual advertising budget. Modeled acquisition cost and lifetime value to guide spending toward channels returning at least $2 per $1 spent.</li><li>Used Python and the OpenAI API to analyze 7,000+ product reviews and identify eight priorities for the product roadmap.</li></ul></article>
+<article class="role"><div class="role-head">
+<div class="role-title">Advanced Analytics Consultant (Capstone) <span class="company">@ Purdue University</span></div>
+<div class="role-dates">Jan 2023 – Apr 2023</div></div>
+<div class="role-loc">Graduate capstone with a grocery retailer</div><ul class="role-bullets"><li>Built a natural language processing pipeline using the ChatGPT API to score product descriptions for grammar, sentiment, relevance and readability. Improved an Azure Computer Vision OCR workflow that reached 83% accuracy.</li></ul></article>
+<article class="role"><div class="role-head">
+<div class="role-title">Data Analyst to Senior Data Analyst <span class="company">@ Mu Sigma</span></div>
+<div class="role-dates">Jul 2019 – May 2022</div></div>
+<div class="role-loc">Retail and consumer goods · Bangalore, India</div><ul class="role-bullets"><li>Led a five-person team supporting 20+ global markets and 15+ Tableau dashboards for 60+ stakeholders. Automated data loads with Azure Data Factory, reducing processing time per market from eight hours to two.</li><li>Designed and evaluated e-commerce A/B tests on ad placement and page layout. Mentored 50+ new hires on business intelligence standards.</li></ul></article>
+</section><section id="projects" class="content reveal "><div class="section-header"><span class="section-num">03.</span><h3>Featured projects</h3></div>
+<div class="filters" role="group" aria-label="Filter projects"><button data-group="all" aria-pressed="true">All projects</button><button data-group="0" aria-pressed="false">Applied AI &amp; Automation</button><button data-group="1" aria-pressed="false">Business Strategy &amp; Revenue</button><button data-group="2" aria-pressed="false">Measurement &amp; Analytics</button></div><div class="projects"><article class="project" data-group="0">
+<div class="project-tag">Tredence · Gemini · BigQuery · SQL</div>
+<h4>A pricing assistant for merchants</h4><p>Merchants had to search 12 dashboards or wait for an analyst to answer routine pricing questions.</p>
+<details><summary>How I built it</summary><p>I worked with merchants to define the questions they asked most often. I connected a conversational interface to BigQuery using the same SQL and metric definitions as the dashboards, so merchants could ask questions in their own words.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Routine questions answered in minutes instead of days</span></div></article>
+<article class="project" data-group="0">
+<div class="project-tag">Personal project · Python · Claude · Gradio · Hugging Face</div>
+<h4>My AI twin</h4><p>I wanted visitors to explore my experience by asking follow-up questions directly on this site.</p>
+<details><summary>How I built it</summary><p>I connected Claude to my public career profile, embedded the chat on my portfolio and added tool calls for follow-up requests and unanswered questions. The same profile supplies the facts for the site and my résumé.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Try it with a question about any project</span></div><button id="demo">Ask my AI twin →</button></article>
+<article class="project" data-group="0">
+<div class="project-tag">Purdue capstone · NLP · OpenAI API · Azure Computer Vision</div>
+<h4>Product descriptions at catalog scale</h4><p>A grocery retailer needed a consistent way to flag weak product descriptions across its catalog.</p>
+<details><summary>How I built it</summary><p>For my Purdue capstone, I built a scoring pipeline for grammar, sentiment, relevance and readability. I also streamlined optical character recognition to extract text from product images.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">83% accuracy on text extraction</span></div></article>
+<article class="project" data-group="0">
+<div class="project-tag">Tredence · Excel · VBA</div>
+<h4>Dashboard release checks</h4><p>Analysts spent hours comparing development and production data before dashboard releases.</p>
+<details><summary>How I built it</summary><p>I wrote a tool that pairs rows by a shared key, matches columns, calculates a match rate and flags mismatches down to individual cells.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Teams can check a release themselves and isolate discrepancies</span></div></article>
+<article class="project" data-group="1">
+<div class="project-tag">Tredence · Shapley decomposition · Pricing</div>
+<h4>What moved the price gap?</h4><p>Merchants needed to know why the gap between their prices and the market changed when both sides moved.</p>
+<details><summary>How I built it</summary><p>I separated the contributions of retailer prices, competitor prices, sales mix and assortment. Merchants could investigate individual products and bring specific evidence to supplier negotiations.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Seven markets and more than one million product codes</span></div></article>
+<article class="project" data-group="1">
+<div class="project-tag">BENlabs · A/B testing · Segmentation</div>
+<h4>International subscription pricing</h4><p>A single global pricing approach overlooked differences in local purchasing power.</p>
+<details><summary>How I built it</summary><p>I grouped markets into four purchasing-power clusters and tested subscription prices. After rollout, revenue grew 37% year over year and subscriptions grew 27% month over month.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">37% annual revenue growth and 27% monthly subscription growth</span></div></article>
+<article class="project" data-group="1">
+<div class="project-tag">BENlabs · Customer acquisition cost · Lifetime value</div>
+<h4>Where to spend the next advertising dollar</h4><p>The acquisition team needed to understand which channels brought in customers worth the cost of acquiring them.</p>
+<details><summary>How I built it</summary><p>I worked with marketing, sales and product to define acquisition cost and customer lifetime value. We used those measures to identify inefficient spend and redirect investment.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Prioritized channels returning at least $2 per $1 spent</span></div></article>
+<article class="project" data-group="2">
+<div class="project-tag">Tredence · Synthetic control · Propensity score matching</div>
+<h4>Did loyalty membership change behavior?</h4><p>Members may already be more loyal before they enroll. Comparing them directly with nonmembers can overstate program returns.</p>
+<details><summary>How I built it</summary><p>I matched customers with similar characteristics and used synthetic control to estimate what would have happened without the program. The results informed retention plans and marketing investment.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Evaluated a program with 7M+ members</span></div></article>
+<article class="project" data-group="2">
+<div class="project-tag">Tredence · Python · SQL · BigQuery</div>
+<h4>Retail media performance reporting</h4><p>Campaign, inventory and conversion data needed to line up before advertisers could compare performance across channels.</p>
+<details><summary>How I built it</summary><p>I rebuilt the data model and the ingestion and validation steps behind it, giving teams a consistent basis for product-level performance reports.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Reporting covers $60M+ in annual advertising spend</span></div></article>
+<article class="project" data-group="2">
+<div class="project-tag">BENlabs · Segment · Amplitude · Attribution</div>
+<h4>From first click to subscription</h4><p>The team lacked a clear view of where potential subscribers dropped out and which marketing touchpoints influenced conversion.</p>
+<details><summary>How I built it</summary><p>I implemented event tracking in Segment and Amplitude and built multi-touch attribution so marketing could compare acquisition channels alongside funnel behavior.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Attribution for a $5M annual media budget</span></div></article>
+<article class="project" data-group="2">
+<div class="project-tag">LifeSeasons · Tableau · Marketing analytics</div>
+<h4>Executive reporting in two hours</h4><p>The CMO relied on 12 manual reports that took two days to assemble in Excel.</p>
+<details><summary>How I built it</summary><p>I consolidated them into a Tableau pipeline and built reporting for about 1,500 direct-mail campaigns, giving leadership a shared view of marketing performance.</p></details>
+<div class="impact"><span class="dot"></span><span class="label">Impact</span><span class="value">Reporting time fell from two days to two hours</span></div></article>
+</div></section><section id="skills" class="content reveal "><div class="section-header"><span class="section-num">04.</span><h3>Skills &amp; tools</h3></div>
+<div class="skills-group"><h5>Applied AI</h5><div class="tag-cloud"><span class="tag">Gemini API</span><span class="tag">OpenAI API</span><span class="tag">Claude API</span><span class="tag">LLM tool calling</span><span class="tag">Gradio</span><span class="tag">Hugging Face</span></div></div>
+<div class="skills-group"><h5>Programming &amp; Data</h5><div class="tag-cloud"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">BigQuery</span><span class="tag">Databricks</span></div></div>
+<div class="skills-group"><h5>Business Strategy</h5><div class="tag-cloud"><span class="tag">Pricing strategy</span><span class="tag">Monetization</span><span class="tag">Customer economics</span><span class="tag">Investment allocation</span></div></div>
+<div class="skills-group"><h5>Experimentation</h5><div class="tag-cloud"><span class="tag">A/B testing</span><span class="tag">Synthetic control</span><span class="tag">Propensity score matching</span><span class="tag">Causal inference</span></div></div>
+<div class="skills-group"><h5>Analytics Engineering</h5><div class="tag-cloud"><span class="tag">ETL</span><span class="tag">Azure Data Factory</span><span class="tag">Data validation</span><span class="tag">Metric definitions</span><span class="tag">Tableau</span><span class="tag">Segment</span><span class="tag">Amplitude</span></div></div>
+<div class="skills-group"><h5>Leadership</h5><div class="tag-cloud"><span class="tag">Roadmap ownership</span><span class="tag">Requirements gathering</span><span class="tag">Stakeholder management</span><span class="tag">Mentoring</span><span class="tag">Cross-functional delivery</span></div></div>
+</section><section id="education" class="content reveal experience"><div class="section-header"><span class="section-num">05.</span><h3>Education &amp; certifications</h3></div>
+<div class="role"><div class="role-head"><div class="role-title">Purdue University</div><div class="role-dates">Jun 2022 – May 2023</div></div><div class="role-loc">M.S. in Business Analytics &amp; Information Management</div></div><div class="role"><div class="role-head"><div class="role-title">SRM Institute of Science and Technology</div><div class="role-dates">2015 – 2019</div></div><div class="role-loc">B.Tech in Mechanical Engineering</div></div><div class="skills-group"><h5>Certifications</h5><div class="tag-cloud"><span class="tag">Tableau Desktop Specialist</span><span class="tag">Google AI Essentials</span><span class="tag">AI Aware Program</span><span class="tag">2022 Complete Python Bootcamp</span></div></div>
+</section>
   <section id="contact" class="content reveal">
     <div class="contact-card">
       <div class="kicker">let's talk</div>
       <h4>Have a role in mind?</h4>
       <p>
-        I'm open to Senior, Lead, Staff, and Manager-level analytics roles. Happy to chat about pricing, experimentation, causal measurement, applied AI for analytics, or any other analytics problem you're wrestling with.
+        I’m open to analytics leadership, business strategy and operations, solutions consulting and applied AI roles, including forward-deployed work. I’m especially interested in working directly with customers to build and launch tools they use every day.
       </p>
       <a href="mailto:suneetabraham.in@gmail.com" class="email-btn">Say hello →</a>
       <div class="socials">
@@ -1215,6 +1072,14 @@
 </div>
 
 <script>
+  document.querySelectorAll('.filters button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filters button').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+      document.querySelectorAll('.project').forEach(el => {
+        el.hidden = button.dataset.group !== 'all' && el.dataset.group !== button.dataset.group;
+      });
+    });
+  });
   // Scroll progress bar
   const progress = document.getElementById('scrollProgress');
   window.addEventListener('scroll', () => {
@@ -1229,12 +1094,12 @@
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.01 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Side nav active state
   const sideLinks = document.querySelectorAll('nav.side a');
-  const sections = ['about','work','projects','skills','contact'].map(id => document.getElementById(id));
+  const sections = ['about','work','projects','skills','education','contact'].map(id => document.getElementById(id));
   const sideObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1243,7 +1108,7 @@
         });
       }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.05 });
   sections.forEach(s => s && sideObserver.observe(s));
 
   // Subtle cursor-based orb movement on larger screens
@@ -1307,6 +1172,7 @@
     const open = () => { mount(); widget.classList.add('open'); launcher.classList.add('hide'); };
     const close = () => { widget.classList.remove('open'); launcher.classList.remove('hide'); };
     launcher.addEventListener('click', open);
+    document.querySelector('#demo').addEventListener('click', open);
     if (closeBtn) closeBtn.addEventListener('click', close);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && widget.classList.contains('open')) close();
